@@ -75,12 +75,6 @@
     .ray-visual{position:relative;z-index:1;width:min(78%,390px);display:flex;flex-direction:column;align-items:center;gap:18px}
     .ray-visual img{width:100%;height:auto;object-fit:contain;filter:drop-shadow(12px 14px 0 rgba(255,22,139,.9));mix-blend-mode:screen}
     .ray-visual small{font:10px 'DM Mono',monospace;letter-spacing:3px;color:var(--lime);white-space:nowrap}
-    .founders-showcase{background:#101010;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .shirt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .shirt-card{background:#f5f3f1;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px}
-    .shirt-card img{width:100%;max-width:390px;height:330px;object-fit:contain}
-    .shirt-card span{font:11px 'DM Mono',monospace;color:#171217;letter-spacing:2px;margin-top:8px}
-    .founders-note{max-width:720px;color:var(--muted);line-height:1.7;margin-top:24px}
     .membership{background:#151015;color:var(--white)}
     .membership .eyebrow{color:var(--lime)}.membership .section-head p{color:var(--muted)}
     .plan{background:#100d11;border-color:#493041;color:var(--white)}
@@ -91,7 +85,7 @@
     .plan .btn{background:var(--lime);color:#09070b}
     .plan.featured .btn{background:var(--lime)}
     .membership .note{color:#b9aeb7}
-    @media(max-width:760px){.ray-visual{width:70%;max-width:270px}.shirt-grid{grid-template-columns:1fr}.shirt-card{min-height:300px}.shirt-card img{height:280px}}
+    @media(max-width:760px){.ray-visual{width:70%;max-width:270px}}
 \n  </style>
 </head>
 <body>
@@ -124,24 +118,11 @@
         <article class="benefit"><div class="num">04 / COMPETE</div><h3 data-i18n="benefit4Title">Club moments</h3><p data-i18n="benefit4Text">Members-only tournaments and community events.</p></article>
       </div>
     </section>
-    <section class="founders-showcase">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow" data-i18n="shirtEyebrow">FOUNDERS DROP / 01</div><h2 data-i18n="shirtTitle">WEAR THE<br>FIRST CHAPTER.</h2></div>
-          <p data-i18n="shirtIntro">A numbered tee made for the first 50. Your place in the story, printed on the back.</p>
-        </div>
-        <div class="shirt-grid">
-          <div class="shirt-card"><img src="assets/founders-shirt-front.png" alt="Founders Edition T-shirt front design"><span data-i18n="shirtFront">FRONT / THE CLUB MARK</span></div>
-          <div class="shirt-card"><img src="assets/founders-shirt-back.png" alt="Founders Edition T-shirt back design with 01/50 numbering"><span data-i18n="shirtBack">BACK / NUMBERED 01–50</span></div>
-        </div>
-        <p class="founders-note" data-i18n="shirtNote">Founders Edition is exclusive to the first 50 members and will not be repeated. Each shirt is individually numbered.</p>
-      </div>
-    </section>
     <section id="membership" class="membership">
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow" data-i18n="membershipEyebrow">02 / Membership</div><h2 data-i18n="membershipTitle">GET IN.<br>STAY IN.</h2></div><p data-i18n="membershipIntro">Pick the membership that works for you. Founders places are limited to the first 50 members.</p></div>
         <div class="plans">
-          <article class="plan featured"><div class="plan-tag" data-i18n="foundersTag">Limited · First 50 members</div><h3 data-i18n="foundersTitle">Founders Edition</h3><div class="price">169 <small>SAR</small></div><p data-i18n="foundersDesc">Be part of the first chapter. Your numbered Founders pack is exclusive to the first 50.</p><ul data-i18n="foundersList"><li>Numbered Founders T-shirt (01/50–50/50)</li><li>Tote bag + sticker pack</li><li>First month included</li><li>All standard member benefits</li></ul><a class="btn" href="#join" data-i18n="foundersButton">BECOME A FOUNDER ↗</a></article>
+          <article class="plan featured"><div class="plan-tag" data-i18n="foundersTag">Limited · First 50 members</div><h3 data-i18n="foundersTitle">Founders Edition</h3><div class="price">169 <small>SAR</small></div><p data-i18n="foundersDesc">Be one of the first 50 founding members and help shape the Brain Freeze community.</p><ul data-i18n="foundersList"><li>Exclusive founding-member status</li><li>First month included</li><li>10% off eligible Padel Plus bookings</li><li>All standard member benefits</li></ul><a class="btn" href="#join" data-i18n="foundersButton">BECOME A FOUNDER ↗</a></article>
           <article class="plan"><div class="plan-tag" data-i18n="flexibleTag">Flexible</div><h3 data-i18n="monthlyTitle">Monthly</h3><div class="price">39 <small>SAR / month</small></div><p data-i18n="monthlyDesc">Stay connected and enjoy the club all year round.</p><ul data-i18n="monthlyList"><li>10% off eligible Padel Plus bookings</li><li>10% off Brain Freeze drinks</li><li>Members WhatsApp group</li><li>Members-only events</li></ul><a class="btn" href="#join" data-i18n="monthlyButton">JOIN MONTHLY ↗</a></article>
           <article class="plan"><div class="plan-tag" data-i18n="valueTag">Best value</div><h3 data-i18n="annualTitle">Annual</h3><div class="price">312 <small>SAR / year</small></div><p data-i18n="annualDesc">12 months for the price of 8. One payment, a full year with the crew.</p><ul data-i18n="annualList"><li>12 months of membership</li><li>Save 156 SAR vs monthly</li><li>All standard member benefits</li><li>Members-only events</li></ul><a class="btn" href="#join" data-i18n="annualButton">GO ANNUAL ↗</a></article>
         </div>
@@ -168,7 +149,6 @@
         heroIntro:"More than a game. Brain Freeze is a padel community for good rallies, better people and the kind of post-match plans that become traditions.",
         heroCta:"FIND YOUR MEMBERSHIP ↗", heroAbout:"GET TO KNOW US",
         ray:"MEET RAY · YOUR CLUB MATE",
-        shirtEyebrow:"FOUNDERS DROP / 01", shirtTitle:"WEAR THE<br>FIRST CHAPTER.", shirtIntro:"A numbered tee made for the first 50. Your place in the story, printed on the back.", shirtFront:"FRONT / THE CLUB MARK", shirtBack:"BACK / NUMBERED 01–50", shirtNote:"Founders Edition is exclusive to the first 50 members and will not be repeated. Each shirt is individually numbered.",
         ticker:"GOOD PEOPLE · GOOD RALLIES · COLD DRINKS · MADINAH · GOOD PEOPLE · GOOD RALLIES · COLD DRINKS ·",
         clubEyebrow:"01 / The club", clubTitle:"YOUR PEOPLE.<br>YOUR COURT TIME.",
         clubIntro:"We bring the community together. Through our partnership with Padel Plus, members can enjoy padel perks, club gatherings and a reason to keep showing up.",
@@ -179,8 +159,8 @@
         membershipEyebrow:"02 / Membership", membershipTitle:"GET IN.<br>STAY IN.",
         membershipIntro:"Pick the membership that works for you. Founders places are limited to the first 50 members.",
         foundersTag:"Limited · First 50 members", foundersTitle:"Founders Edition",
-        foundersDesc:"Be part of the first chapter. Your numbered Founders pack is exclusive to the first 50.",
-        foundersList:"<li>Numbered Founders T-shirt (01/50–50/50)</li><li>Tote bag + sticker pack</li><li>First month included</li><li>All standard member benefits</li>",
+        foundersDesc:"Be one of the first 50 founding members and help shape the Brain Freeze community.",
+        foundersList:"<li>Exclusive founding-member status</li><li>First month included</li><li>10% off eligible Padel Plus bookings</li><li>All standard member benefits</li>",
         foundersButton:"BECOME A FOUNDER ↗", flexibleTag:"Flexible", monthlyTitle:"Monthly",
         monthlyDesc:"Stay connected and enjoy the club all year round.",
         monthlyList:"<li>10% off eligible Padel Plus bookings</li><li>10% off Brain Freeze drinks</li><li>Members WhatsApp group</li><li>Members-only events</li>",
@@ -210,12 +190,11 @@
         benefit2Title:"انتعش معنا", benefit2Text:"خصم ١٠٪ على مشروبات برين فريز.",
         benefit3Title:"كن جزءاً من المجموعة", benefit3Text:"دخول إلى مجتمع واتساب الخاص بالأعضاء.",
         benefit4Title:"لحظات النادي", benefit4Text:"بطولات وفعاليات مجتمعية حصرية للأعضاء.",
-        shirtEyebrow:"إصدار المؤسسين / ٠١", shirtTitle:"ارتدِ<br>الفصل الأول.", shirtIntro:"قميص مرقّم صُمم لأول ٥٠ عضواً. رقمك في بداية الحكاية مطبوع على الخلف.", shirtFront:"الأمام / شعار النادي", shirtBack:"الخلف / ترقيم من ٠١ إلى ٥٠", shirtNote:"إصدار المؤسسين حصري لأول ٥٠ عضواً ولن يتكرر. كل قميص يحمل رقماً خاصاً.",
         membershipEyebrow:"٠٢ / العضوية", membershipTitle:"انضم إلينا.<br>واستمر معنا.",
         membershipIntro:"اختر العضوية المناسبة لك. مقاعد المؤسسين محدودة لأول ٥٠ عضواً فقط.",
         foundersTag:"لفترة محدودة · أول ٥٠ عضواً", foundersTitle:"نسخة المؤسسين",
-        foundersDesc:"كن جزءاً من البداية. باقة المؤسسين المرقّمة حصرية لأول ٥٠ عضواً.",
-        foundersList:"<li>قميص مؤسسين مرقّم من ٠١/٥٠ إلى ٥٠/٥٠</li><li>حقيبة قماشية + مجموعة ملصقات</li><li>الشهر الأول مشمول</li><li>جميع مزايا العضوية الأساسية</li>",
+        foundersDesc:"كن من أول ٥٠ عضواً مؤسساً وساهم في بناء مجتمع برين فريز.",
+        foundersList:"<li>عضوية مؤسس حصرية</li><li>الشهر الأول مشمول</li><li>خصم ١٠٪ على حجوزات بادل بلس المؤهلة</li><li>جميع مزايا العضوية الأساسية</li>",
         foundersButton:"كن من المؤسسين ↗", flexibleTag:"مرنة", monthlyTitle:"شهري",
         monthlyDesc:"ابقَ على تواصل واستمتع بالنادي طوال العام.",
         monthlyList:"<li>خصم ١٠٪ على حجوزات بادل بلس المؤهلة</li><li>خصم ١٠٪ على مشروبات برين فريز</li><li>مجموعة واتساب للأعضاء</li><li>فعاليات حصرية للأعضاء</li>",
