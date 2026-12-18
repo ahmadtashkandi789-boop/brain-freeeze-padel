@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Brain Freeze Padel Club — a community built around padel, good people and cold drinks. Join the club in Madinah.">
+  <title>Brain Freeze Padel Club | Madinah</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--bg:#080808;--panel:#111;--white:#f4f2ec;--muted:#aaa69e;--line:#333;--lime:#d7ff45}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'Space Grotesk',Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+    .brand{font-weight:700;letter-spacing:-1.5px;font-size:20px;line-height:1}.brand span{display:block;font:10px 'DM Mono',monospace;letter-spacing:3px;color:var(--muted);margin-top:6px}
+    nav{display:flex;gap:26px;align-items:center;font-size:13px;color:#d5d2cb}nav a:hover{color:var(--lime)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:#080808;padding:12px 18px;font-weight:700;border-radius:3px;font-size:13px}
+    .hero{min-height:630px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:75px 0 85px}
+    .eyebrow{font:11px 'DM Mono',monospace;letter-spacing:2.5px;color:var(--lime);text-transform:uppercase}
+    h1{font-size:clamp(56px,9vw,112px);line-height:.88;letter-spacing:-7px;margin:24px 0 25px;text-transform:uppercase}
+    h1 em{font-style:normal;color:var(--lime)}
+    .intro{font-size:17px;line-height:1.65;color:#c4c0b8;max-width:490px}
+    .hero-actions{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}
+    .btn-outline{display:inline-flex;padding:12px 18px;border:1px solid #666;border-radius:3px;font-size:13px;font-weight:600}
+    .visual{min-height:420px;border:1px solid #4a4a4a;background:radial-gradient(circle at 50% 45%,#292929 0,#111 48%,#090909 76%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .visual:before,.visual:after{content:"";position:absolute;border:1px solid #555;transform:rotate(-28deg);width:130%;height:1px}
+    .visual:after{transform:rotate(62deg)}
+    .ray{position:relative;z-index:1;width:220px;height:220px;border:2px solid var(--white);border-radius:48% 52% 46% 54%;display:flex;align-items:center;justify-content:center;font-size:95px;background:#171717;box-shadow:14px 14px 0 var(--lime);transform:rotate(-8deg)}
+    .ray small{position:absolute;bottom:-42px;white-space:nowrap;font:10px 'DM Mono',monospace;letter-spacing:3px;color:var(--lime)}
+    .stamp{position:absolute;top:20px;right:20px;font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--muted)}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;overflow:hidden;white-space:nowrap;color:var(--lime);font:12px 'DM Mono',monospace;letter-spacing:3px}
+    section{padding:90px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}
+    h2{font-size:clamp(36px,5vw,58px);letter-spacing:-3px;line-height:.95;margin:12px 0 0;text-transform:uppercase}
+    .section-head p{max-width:360px;color:var(--muted);line-height:1.6;margin:0}
+    .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .benefit{border:1px solid var(--line);padding:24px;min-height:175px;background:var(--panel)}
+    .num{font:11px 'DM Mono',monospace;color:var(--lime)}.benefit h3{font-size:19px;margin:28px 0 8px}.benefit p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+    .membership{background:#efeee8;color:#090909;padding:90px 0}
+    .membership .eyebrow{color:#606b20}.membership .section-head p{color:#555}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .plan{border:1px solid #b9b8b0;padding:26px;display:flex;flex-direction:column;min-height:320px;background:#f7f6f0}
+    .plan.featured{background:#090909;color:var(--white);border-color:#090909}
+    .plan-tag{font:10px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#626262}
+    .featured .plan-tag{color:var(--lime)}
+    .price{font-size:54px;font-weight:700;letter-spacing:-3px;margin:24px 0 3px}.price small{font-size:14px;letter-spacing:0;font-weight:500}
+    .plan h3{font-size:22px;margin:0}.plan p{font-size:13px;line-height:1.55;color:#65645f}.featured p{color:#b6b4ad}
+    .plan ul{padding-left:17px;font-size:13px;line-height:2;margin:12px 0 25px}
+    .plan .btn{margin-top:auto;text-align:center}.plan.featured .btn{background:var(--lime)}
+    .note{font:11px 'DM Mono',monospace;color:#666;margin-top:18px}
+    .community{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .community-copy p{color:var(--muted);line-height:1.7;max-width:500px}
+    .manifesto{border:1px solid var(--line);padding:35px;font-size:clamp(25px,4vw,42px);font-weight:700;letter-spacing:-1.5px;line-height:1.1}
+    .manifesto span{color:var(--lime)}
+    .join{background:#151515;text-align:center;padding:85px 20px}
+    .join p{color:var(--muted);margin:18px auto 28px;max-width:440px;line-height:1.6}
+    footer{padding:25px 0;color:#888;font:10px 'DM Mono',monospace;letter-spacing:1px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line)}
+    .lang-toggle{background:transparent;color:var(--lime);border:1px solid #666;border-radius:3px;padding:10px 13px;font:12px 'DM Mono',monospace;cursor:pointer}
+    html[lang="ar"] body{font-family:Tahoma,Arial,sans-serif}
+    html[lang="ar"] .brand{letter-spacing:0}
+    html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0;line-height:1.12}
+    html[lang="ar"] .eyebrow,html[lang="ar"] .ticker,html[lang="ar"] .stamp,html[lang="ar"] .num,html[lang="ar"] .plan-tag,html[lang="ar"] .note,html[lang="ar"] footer{letter-spacing:0}
+    html[lang="ar"] .section-head{direction:rtl}
+    html[lang="ar"] .benefit,html[lang="ar"] .plan,html[lang="ar"] .community-copy,html[lang="ar"] .manifesto{text-align:right}
+    html[lang="ar"] .plan ul{padding-left:0;padding-right:17px}
+    html[lang="ar"] .hero{direction:rtl}
+    html[lang="ar"] .hero>div:first-child{text-align:right}
+    html[lang="ar"] .hero-actions{justify-content:flex-start}
+    html[lang="ar"] .community{direction:rtl}
+    html[lang="ar"] .community-copy{text-align:right}
+    html[lang="ar"] .join{direction:rtl}
+    html[lang="ar"] footer{direction:rtl}
+    @media(max-width:760px){nav{gap:12px}nav a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;padding:60px 0;gap:45px}.visual{min-height:330px}.ray{width:175px;height:175px;font-size:75px}h1{letter-spacing:-4px}.benefits{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:18px}.plans{grid-template-columns:1fr}.community{grid-template-columns:1fr;gap:25px}section{padding:65px 0}}
+    @media(max-width:390px){.benefits{grid-template-columns:1fr}.wrap{width:calc(100% - 30px)}}
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="#">BRAIN FREEZE<span>PADEL CLUB · MADINAH</span></a>
+    <nav>
+      <a href="#club" data-i18n="navClub">The club</a>
+      <a href="#membership" data-i18n="navMembership">Membership</a>
+      <button class="lang-toggle" id="languageToggle" type="button" aria-label="Switch language">عربي</button>
+      <a class="nav-cta" href="#join" data-i18n="navJoin">JOIN THE CLUB ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrowHero">Madinah · Est. 2026</div>
+        <h1 data-i18n="heroTitle">JUST<br>SMASHING<br>FOR A <em>SLUSHIE.</em></h1>
+        <p class="intro" data-i18n="heroIntro">More than a game. Brain Freeze is a padel community for good rallies, better people and the kind of post-match plans that become traditions.</p>
+        <div class="hero-actions"><a class="btn" href="#membership" data-i18n="heroCta">FIND YOUR MEMBERSHIP ↗</a><a class="btn-outline" href="#club" data-i18n="heroAbout">GET TO KNOW US</a></div>
+      </div>
+      <div class="visual"><div class="stamp">BFPC / 001</div><div class="ray">🧠<small data-i18n="ray">MEET RAY · YOUR CLUB MATE</small></div></div>
+    </div>
+    <div class="ticker" data-i18n="ticker">GOOD PEOPLE · GOOD RALLIES · COLD DRINKS · MADINAH · GOOD PEOPLE · GOOD RALLIES · COLD DRINKS ·</div>
+    <section id="club" class="wrap">
+      <div class="section-head"><div><div class="eyebrow" data-i18n="clubEyebrow">01 / The club</div><h2 data-i18n="clubTitle">YOUR PEOPLE.<br>YOUR COURT TIME.</h2></div><p data-i18n="clubIntro">We bring the community together. Through our partnership with Padel Plus, members can enjoy padel perks, club gatherings and a reason to keep showing up.</p></div>
+      <div class="benefits">
+        <article class="benefit"><div class="num">01 / PLAY</div><h3 data-i18n="benefit1Title">Play for less</h3><p data-i18n="benefit1Text">Members get 10% off eligible court bookings at Padel Plus.</p></article>
+        <article class="benefit"><div class="num">02 / REFRESH</div><h3 data-i18n="benefit2Title">Stay frosty</h3><p data-i18n="benefit2Text">Enjoy 10% off Brain Freeze drinks.</p></article>
+        <article class="benefit"><div class="num">03 / CONNECT</div><h3 data-i18n="benefit3Title">Find your crew</h3><p data-i18n="benefit3Text">Get access to the members-only WhatsApp community.</p></article>
+        <article class="benefit"><div class="num">04 / COMPETE</div><h3 data-i18n="benefit4Title">Club moments</h3><p data-i18n="benefit4Text">Members-only tournaments and community events.</p></article>
+      </div>
+    </section>
+    <section id="membership" class="membership">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow" data-i18n="membershipEyebrow">02 / Membership</div><h2 data-i18n="membershipTitle">GET IN.<br>STAY IN.</h2></div><p data-i18n="membershipIntro">Pick the membership that works for you. Founders places are limited to the first 50 members.</p></div>
+        <div class="plans">
+          <article class="plan featured"><div class="plan-tag" data-i18n="foundersTag">Limited · First 50 members</div><h3 data-i18n="foundersTitle">Founders Edition</h3><div class="price">169 <small>SAR</small></div><p data-i18n="foundersDesc">Be part of the first chapter. Your numbered Founders pack is exclusive to the first 50.</p><ul data-i18n="foundersList"><li>Numbered Founders T-shirt (01/50–50/50)</li><li>Tote bag + sticker pack</li><li>First month included</li><li>All standard member benefits</li></ul><a class="btn" href="#join" data-i18n="foundersButton">BECOME A FOUNDER ↗</a></article>
+          <article class="plan"><div class="plan-tag" data-i18n="flexibleTag">Flexible</div><h3 data-i18n="monthlyTitle">Monthly</h3><div class="price">39 <small>SAR / month</small></div><p data-i18n="monthlyDesc">Stay connected and enjoy the club all year round.</p><ul data-i18n="monthlyList"><li>10% off eligible Padel Plus bookings</li><li>10% off Brain Freeze drinks</li><li>Members WhatsApp group</li><li>Members-only events</li></ul><a class="btn" href="#join" data-i18n="monthlyButton">JOIN MONTHLY ↗</a></article>
+          <article class="plan"><div class="plan-tag" data-i18n="valueTag">Best value</div><h3 data-i18n="annualTitle">Annual</h3><div class="price">312 <small>SAR / year</small></div><p data-i18n="annualDesc">12 months for the price of 8. One payment, a full year with the crew.</p><ul data-i18n="annualList"><li>12 months of membership</li><li>Save 156 SAR vs monthly</li><li>All standard member benefits</li><li>Members-only events</li></ul><a class="btn" href="#join" data-i18n="annualButton">GO ANNUAL ↗</a></article>
+        </div>
+        <div class="note" data-i18n="planNote">Membership checkout is being prepared. Prices and benefits are subject to final club terms.</div>
+      </div>
+    </section>
+    <section class="wrap community">
+      <div class="community-copy"><div class="eyebrow" data-i18n="moreEyebrow">03 / More than padel</div><h2 data-i18n="moreTitle">THE GAME<br>IS JUST THE<br>START.</h2><p data-i18n="moreText">We're building a community around the sport: familiar faces, friendly competition, shared wins and cold drinks after the final point. Whether you're here to improve your game or meet your people, there's a place for you.</p></div>
+      <div class="manifesto" data-i18n="manifesto">SHOW UP.<br>PLAY HARD.<br>DON'T TAKE IT<br>TOO <span>SERIOUSLY.</span></div>
+    </section>
+    <section id="join" class="join">
+      <div class="eyebrow" data-i18n="joinEyebrow">Your next move</div><h2 data-i18n="joinTitle">READY TO<br>JOIN THE CLUB?</h2>
+      <p data-i18n="joinText">Membership sign-up and secure online payments are coming soon. Follow Brain Freeze for launch updates.</p>
+      <a class="btn" href="https://www.instagram.com/brain_freeeze_/" target="_blank" rel="noopener" data-i18n="instagram">FOLLOW @BRAIN_FREEEZE_ ↗</a>
+    </section>
+  </main>
+  <footer class="wrap"><span data-i18n="footerBrand">© 2026 BRAIN FREEZE PADEL CLUB</span><span data-i18n="footerLocation">MADINAH, SAUDI ARABIA</span><span data-i18n="footerSlogan">JUST SMASHING FOR A SLUSHIE.</span></footer>
+  <script>
+    const translations = {
+      en: {
+        navClub:"The club", navMembership:"Membership", navJoin:"JOIN THE CLUB ↗",
+        eyebrowHero:"Madinah · Est. 2026",
+        heroTitle:'JUST<br>SMASHING<br>FOR A <em>SLUSHIE.</em>',
+        heroIntro:"More than a game. Brain Freeze is a padel community for good rallies, better people and the kind of post-match plans that become traditions.",
+        heroCta:"FIND YOUR MEMBERSHIP ↗", heroAbout:"GET TO KNOW US",
+        ray:"MEET RAY · YOUR CLUB MATE",
+        ticker:"GOOD PEOPLE · GOOD RALLIES · COLD DRINKS · MADINAH · GOOD PEOPLE · GOOD RALLIES · COLD DRINKS ·",
+        clubEyebrow:"01 / The club", clubTitle:"YOUR PEOPLE.<br>YOUR COURT TIME.",
+        clubIntro:"We bring the community together. Through our partnership with Padel Plus, members can enjoy padel perks, club gatherings and a reason to keep showing up.",
+        benefit1Title:"Play for less", benefit1Text:"Members get 10% off eligible court bookings at Padel Plus.",
+        benefit2Title:"Stay frosty", benefit2Text:"Enjoy 10% off Brain Freeze drinks.",
+        benefit3Title:"Find your crew", benefit3Text:"Get access to the members-only WhatsApp community.",
+        benefit4Title:"Club moments", benefit4Text:"Members-only tournaments and community events.",
+        membershipEyebrow:"02 / Membership", membershipTitle:"GET IN.<br>STAY IN.",
+        membershipIntro:"Pick the membership that works for you. Founders places are limited to the first 50 members.",
+        foundersTag:"Limited · First 50 members", foundersTitle:"Founders Edition",
+        foundersDesc:"Be part of the first chapter. Your numbered Founders pack is exclusive to the first 50.",
+        foundersList:"<li>Numbered Founders T-shirt (01/50–50/50)</li><li>Tote bag + sticker pack</li><li>First month included</li><li>All standard member benefits</li>",
+        foundersButton:"BECOME A FOUNDER ↗", flexibleTag:"Flexible", monthlyTitle:"Monthly",
+        monthlyDesc:"Stay connected and enjoy the club all year round.",
+        monthlyList:"<li>10% off eligible Padel Plus bookings</li><li>10% off Brain Freeze drinks</li><li>Members WhatsApp group</li><li>Members-only events</li>",
+        monthlyButton:"JOIN MONTHLY ↗", valueTag:"Best value", annualTitle:"Annual",
+        annualDesc:"12 months for the price of 8. One payment, a full year with the crew.",
+        annualList:"<li>12 months of membership</li><li>Save 156 SAR vs monthly</li><li>All standard member benefits</li><li>Members-only events</li>",
+        annualButton:"GO ANNUAL ↗", planNote:"Membership checkout is being prepared. Prices and benefits are subject to final club terms.",
+        moreEyebrow:"03 / More than padel", moreTitle:"THE GAME<br>IS JUST THE<br>START.",
+        moreText:"We're building a community around the sport: familiar faces, friendly competition, shared wins and cold drinks after the final point. Whether you're here to improve your game or meet your people, there's a place for you.",
+        manifesto:"SHOW UP.<br>PLAY HARD.<br>DON'T TAKE IT<br>TOO <span>SERIOUSLY.</span>",
+        joinEyebrow:"Your next move", joinTitle:"READY TO<br>JOIN THE CLUB?",
+        joinText:"Membership sign-up and secure online payments are coming soon. Follow Brain Freeze for launch updates.",
+        instagram:"FOLLOW @BRAIN_FREEEZE_ ↗",
+        footerBrand:"© 2026 BRAIN FREEZE PADEL CLUB", footerLocation:"MADINAH, SAUDI ARABIA", footerSlogan:"JUST SMASHING FOR A SLUSHIE."
+      },
+      ar: {
+        navClub:"النادي", navMembership:"العضوية", navJoin:"انضم إلى النادي ↗",
+        eyebrowHero:"المدينة المنورة · تأسس ٢٠٢٦",
+        heroTitle:'نلعب<br>بشغف<br>من أجل <em>السلاش.</em>',
+        heroIntro:"أكثر من مجرد لعبة. برين فريز مجتمع للبادل يجمع اللعب الممتع، والأشخاص الرائعين، واللحظات التي تتحول إلى ذكريات.",
+        heroCta:"اكتشف العضوية ↗", heroAbout:"تعرّف علينا",
+        ray:"تعرّف على راي · رفيقك في النادي",
+        ticker:"ناس رائعة · مباريات حماسية · مشروبات باردة · المدينة المنورة · ناس رائعة · مباريات حماسية ·",
+        clubEyebrow:"٠١ / النادي", clubTitle:"ناسك.<br>وملعبك.",
+        clubIntro:"نجمع محبي البادل في مجتمع واحد. ومن خلال شراكتنا مع بادل بلس، يستمتع الأعضاء بمزايا اللعب ولقاءات النادي وأسباب أكثر للعودة إلى الملعب.",
+        benefit1Title:"العب بسعر أقل", benefit1Text:"خصم ١٠٪ على حجوزات الملاعب المؤهلة في بادل بلس.",
+        benefit2Title:"انتعش معنا", benefit2Text:"خصم ١٠٪ على مشروبات برين فريز.",
+        benefit3Title:"كن جزءاً من المجموعة", benefit3Text:"دخول إلى مجتمع واتساب الخاص بالأعضاء.",
+        benefit4Title:"لحظات النادي", benefit4Text:"بطولات وفعاليات مجتمعية حصرية للأعضاء.",
+        membershipEyebrow:"٠٢ / العضوية", membershipTitle:"انضم إلينا.<br>واستمر معنا.",
+        membershipIntro:"اختر العضوية المناسبة لك. مقاعد المؤسسين محدودة لأول ٥٠ عضواً فقط.",
+        foundersTag:"لفترة محدودة · أول ٥٠ عضواً", foundersTitle:"نسخة المؤسسين",
+        foundersDesc:"كن جزءاً من البداية. باقة المؤسسين المرقّمة حصرية لأول ٥٠ عضواً.",
+        foundersList:"<li>قميص مؤسسين مرقّم من ٠١/٥٠ إلى ٥٠/٥٠</li><li>حقيبة قماشية + مجموعة ملصقات</li><li>الشهر الأول مشمول</li><li>جميع مزايا العضوية الأساسية</li>",
+        foundersButton:"كن من المؤسسين ↗", flexibleTag:"مرنة", monthlyTitle:"شهري",
+        monthlyDesc:"ابقَ على تواصل واستمتع بالنادي طوال العام.",
+        monthlyList:"<li>خصم ١٠٪ على حجوزات بادل بلس المؤهلة</li><li>خصم ١٠٪ على مشروبات برين فريز</li><li>مجموعة واتساب للأعضاء</li><li>فعاليات حصرية للأعضاء</li>",
+        monthlyButton:"اشترك شهرياً ↗", valueTag:"أفضل قيمة", annualTitle:"سنوي",
+        annualDesc:"١٢ شهراً بسعر ٨ أشهر. دفعة واحدة وسنة كاملة مع المجموعة.",
+        annualList:"<li>عضوية لمدة ١٢ شهراً</li><li>وفّر ١٥٦ ريالاً مقارنة بالدفع الشهري</li><li>جميع مزايا العضوية الأساسية</li><li>فعاليات حصرية للأعضاء</li>",
+        annualButton:"اشترك سنوياً ↗", planNote:"نعمل حالياً على تجهيز التسجيل والدفع الإلكتروني. تخضع الأسعار والمزايا للشروط النهائية للنادي.",
+        moreEyebrow:"٠٣ / أكثر من مجرد بادل", moreTitle:"اللعبة<br>ليست إلا<br>البداية.",
+        moreText:"نبني مجتمعاً حول الرياضة: وجوه مألوفة، ومنافسة ودية، وانتصارات نتشاركها، ومشروبات باردة بعد آخر نقطة. سواء كنت ترغب في تطوير مستواك أو التعرف على أشخاص جدد، مكانك معنا.",
+        manifesto:"احضر.<br>العب بحماس.<br>ولا تأخذ الأمر<br><span>بجدية زائدة.</span>",
+        joinEyebrow:"خطوتك القادمة", joinTitle:"مستعد<br>للانضمام إلينا؟",
+        joinText:"سيتم إطلاق التسجيل في العضوية والدفع الإلكتروني الآمن قريباً. تابع برين فريز لمعرفة آخر أخبار الإطلاق.",
+        instagram:"تابعنا @BRAIN_FREEEZE_ ↗",
+        footerBrand:"© ٢٠٢٦ نادي برين فريز للبادل", footerLocation:"المدينة المنورة، المملكة العربية السعودية", footerSlogan:"نلعب بشغف من أجل السلاش."
+      }
+    };
+    function setLanguage(lang) {
+      const isArabic = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.title = isArabic ? "نادي برين فريز للبادل | المدينة المنورة" : "Brain Freeze Padel Club | Madinah";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+      document.getElementById("languageToggle").textContent = isArabic ? "EN" : "عربي";
+      document.getElementById("languageToggle").setAttribute("aria-label", isArabic ? "Switch to English" : "التبديل إلى العربية");
+      try { localStorage.setItem("bf-language", lang); } catch(e) {}
+    }
+    document.getElementById("languageToggle").addEventListener("click", () => {
+      setLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
+    });
+    let savedLanguage = "en";
+    try { savedLanguage = localStorage.getItem("bf-language") || "en"; } catch(e) {}
+    setLanguage(savedLanguage);
+  </script>
+</body>
+</html>
