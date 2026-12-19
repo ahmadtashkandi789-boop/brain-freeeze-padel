@@ -231,5 +231,17 @@
     try { savedLanguage = localStorage.getItem("bf-language") || "en"; } catch(e) {}
     setLanguage(savedLanguage);
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://dmuyrddlebuoygcjivko.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_F2GeVycQegdiopWM7CaEcw_lTdMqn3A";
+
+  const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log("Brain Freeze Supabase connected!");
+</script>
 </body>
 </html>
