@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,21 +8,29 @@
 <title>Brain Freeze | Member Portal</title>
 <style>
 :root{--bg:#080808;--card:#151015;--pink:#ff168b;--white:#f4f2ec;--muted:#b8adb5;--line:#493041}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
-.wrap{max-width:1000px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding:18px 0}
-.brand{font-weight:900;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding:18px 0}
+.brand{font-weight:900;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
 .btn{background:var(--pink);border:0;color:#080808;font-weight:800;padding:12px 16px;border-radius:4px;cursor:pointer}
 .ghost{background:transparent;color:var(--white);border:1px solid #777}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
-.muted{color:var(--muted);line-height:1.55}.pink{color:var(--pink)}
-h1{font-size:clamp(32px,6vw,56px);letter-spacing:-2px;margin:28px 0 8px}h2{margin-top:0}
+.muted{color:var(--muted);line-height:1.55}
+.pink{color:var(--pink)}
+h1{font-size:clamp(32px,6vw,56px);letter-spacing:-2px;margin:28px 0 8px}
+h2{margin-top:0}
 input,select{width:100%;padding:13px;margin:7px 0 14px;background:#090909;border:1px solid #594052;color:white;border-radius:4px}
-label{font-size:12px;color:#e8dce4}.hidden{display:none!important}
+label{font-size:12px;color:#e8dce4}
+.hidden{display:none!important}
 .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
 .status{display:inline-block;padding:6px 10px;border:1px solid var(--pink);color:var(--pink);border-radius:30px;font-size:12px}
-.qr{background:white;color:black;padding:18px;display:inline-block;border-radius:8px;margin-top:12px;word-break:break-all;font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #493041}
+.qr{background:white;color:black;padding:18px;display:inline-block;border-radius:8px;margin-top:12px;max-width:100%;word-break:break-all;font-size:12px}
+#qrCode img,#qrCode canvas{display:block;margin:auto;max-width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #493041}
 footer{padding:30px 0;color:#8e838b;font-size:11px}
 @media(max-width:600px){.wrap{padding:16px}.top{align-items:flex-start;gap:10px}}
 </style>
@@ -30,19 +39,27 @@ footer{padding:30px 0;color:#8e838b;font-size:11px}
 <div class="wrap">
 <header class="top">
 <a class="brand" href="/" style="color:inherit;text-decoration:none">BRAIN FREEZE<small>PADEL CLUB · MADINAH</small></a>
-<div><button class="btn ghost" id="lang">عربي</button> <button class="btn ghost hidden" id="logout">Log out</button></div>
+<div>
+<button class="btn ghost" id="lang">عربي</button>
+<button class="btn ghost hidden" id="logout">Log out</button>
+</div>
 </header>
 
 <h1 id="title">YOUR CLUB. <span class="pink">YOUR ACCOUNT.</span></h1>
 <p class="muted" id="intro">Sign in to manage your Brain Freeze membership.</p>
 
 <section id="auth" class="card" style="max-width:520px">
-<div class="tabs"><button class="btn" id="showLogin">Log in</button><button class="btn ghost" id="showSignup">Create account</button></div>
+<div class="tabs">
+<button class="btn" id="showLogin">Log in</button>
+<button class="btn ghost" id="showSignup">Create account</button>
+</div>
 <form id="authForm">
 <label id="nameLabel" class="hidden">Full name</label>
 <input id="name" class="hidden" autocomplete="name" placeholder="Full name">
-<label>Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
-<label>Password</label><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+<label>Email</label>
+<input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<label>Password</label>
+<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
 <button class="btn" id="authSubmit" type="submit">Log in</button>
 </form>
 <button class="btn ghost" id="forgot" style="margin-top:10px">Forgot password?</button>
@@ -51,36 +68,78 @@ footer{padding:30px 0;color:#8e838b;font-size:11px}
 
 <section id="member" class="hidden">
 <div class="grid">
-<article class="card"><p class="pink">MEMBERSHIP</p><h2 id="memberPlan">Not active yet</h2><span class="status" id="memberStatus">Awaiting membership</span><p class="muted" id="memberDates"></p></article>
-<article class="card"><p class="pink">YOUR DIGITAL CARD</p><h2 id="memberName">Member</h2><div class="qr" id="qr">
-  <div id="qrCode"></div>
-  <p id="qrText">Your QR code will appear after activation.</p>
-</div><p class="muted">Show your active card to authorised Padel Plus staff. Do not share your QR publicly.</p></article>
+<article class="card">
+<p class="pink">MEMBERSHIP</p>
+<h2 id="memberPlan">Not active yet</h2>
+<span class="status" id="memberStatus">Awaiting membership</span>
+<p class="muted" id="memberDates"></p>
+</article>
+<article class="card">
+<p class="pink">YOUR DIGITAL CARD</p>
+<h2 id="memberName">Member</h2>
+<div class="qr" id="qr">
+<div id="qrCode"></div>
+<p id="qrText">Your QR code will appear after activation.</p>
 </div>
+<p class="muted">Show your active card to authorised Padel Plus staff. Do not share your QR publicly.</p>
+</article>
+</div>
+
 <h2>Choose your membership</h2>
 <div class="grid">
-<article class="card"><p class="pink">LIMITED · FIRST 50</p><h2>Founders Edition</h2><h1>169 <small>SAR</small></h1><p class="muted">Numbered T-shirt, tote bag, sticker pack, first month included and standard benefits.</p><button class="btn checkout" data-plan="founders">Choose Founders</button></article>
-<article class="card"><p class="pink">FLEXIBLE</p><h2>Monthly</h2><h1>39 <small>SAR/mo</small></h1><p class="muted">Standard member benefits and monthly membership.</p><button class="btn checkout" data-plan="monthly">Choose Monthly</button></article>
-<article class="card"><p class="pink">BEST VALUE</p><h2>Annual</h2><h1>312 <small>SAR/yr</small></h1><p class="muted">12 months for the price of 8.</p><button class="btn checkout" data-plan="annual">Choose Annual</button></article>
+<article class="card">
+<p class="pink">LIMITED · FIRST 50</p>
+<h2>Founders Edition</h2>
+<h1>169 <small>SAR</small></h1>
+<p class="muted">Numbered T-shirt, tote bag, sticker pack, first month included and standard benefits.</p>
+<button class="btn checkout" data-plan="founders">Choose Founders</button>
+</article>
+<article class="card">
+<p class="pink">FLEXIBLE</p>
+<h2>Monthly</h2>
+<h1>39 <small>SAR/mo</small></h1>
+<p class="muted">Standard member benefits and monthly membership.</p>
+<button class="btn checkout" data-plan="monthly">Choose Monthly</button>
+</article>
+<article class="card">
+<p class="pink">BEST VALUE</p>
+<h2>Annual</h2>
+<h1>312 <small>SAR/yr</small></h1>
+<p class="muted">12 months for the price of 8.</p>
+<button class="btn checkout" data-plan="annual">Choose Annual</button>
+</article>
 </div>
 <p class="muted" id="payMsg">Online payment is not active until Moyasar is configured by the club.</p>
 </section>
 
 <section id="admin" class="hidden card">
-<p class="pink">OWNER CONTROL ROOM</p><h2>Club overview</h2>
-<div class="grid"><div><p class="muted">Members</p><h1 id="memberCount">—</h1></div><div><p class="muted">Paid orders</p><h1 id="orderCount">—</h1></div><div><p class="muted">Founders places</p><h1 id="founderCount">— / 50</h1></div></div>
+<p class="pink">OWNER CONTROL ROOM</p>
+<h2>Club overview</h2>
+<div class="grid">
+<div><p class="muted">Members</p><h1 id="memberCount">—</h1></div>
+<div><p class="muted">Paid orders</p><h1 id="orderCount">—</h1></div>
+<div><p class="muted">Founders places</p><h1 id="founderCount">— / 50</h1></div>
+</div>
 <h3>Members</h3>
-<div style="overflow:auto"><table><thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Expiry</th></tr></thead><tbody id="membersRows"></tbody></table></div>
+<div style="overflow:auto">
+<table>
+<thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Expiry</th></tr></thead>
+<tbody id="membersRows"></tbody>
+</table>
+</div>
 <p class="muted" id="adminMsg">Read-only owner overview. Payment/refund and suspension actions require separately audited server endpoints.</p>
 </section>
+
 <footer>© 2026 BRAIN FREEZE PADEL CLUB · MADINAH, SAUDI ARABIA</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const SUPABASE_URL='https://dmuyrddlebuoygcjivko.supabase.co';
 const SUPABASE_KEY='sb_publishable_F2GeVycQegdiopWM7CaEcw_lTdMqn3A';
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let mode='login',lang='en',currentUser=null;
 const $=id=>document.getElementById(id);
 
@@ -110,10 +169,8 @@ $('authForm').addEventListener('submit',async e=>{
     if(mode==='signup'){
       const full_name=$('name').value.trim();
       if(full_name.length<2)throw Error('Enter your full name.');
-
       const {data,error}=await sb.auth.signUp({
-        email,
-        password,
+        email,password,
         options:{
           data:{full_name},
           emailRedirectTo:location.origin+'/portal.html'
@@ -126,9 +183,7 @@ $('authForm').addEventListener('submit',async e=>{
       if(error)throw error;
       await refresh();
     }
-  }catch(e){
-    msg(e.message||'Something went wrong');
-  }
+  }catch(e){msg(e.message||'Something went wrong');}
 });
 
 $('forgot').onclick=async()=>{
@@ -144,6 +199,27 @@ $('logout').onclick=async()=>{
   await sb.auth.signOut();
   location.reload();
 };
+
+function renderQR(token){
+  const box=$('qrCode');
+  box.innerHTML='';
+  $('qrText').textContent='Scan to verify your membership.';
+  const url=location.origin+'/verify.html?token='+encodeURIComponent(token);
+
+  if(typeof QRCode==='undefined'){
+    $('qrText').textContent='QR generator unavailable. Refresh the page.';
+    return;
+  }
+
+  new QRCode(box,{
+    text:url,
+    width:190,
+    height:190,
+    colorDark:'#080808',
+    colorLight:'#ffffff',
+    correctLevel:QRCode.CorrectLevel.H
+  });
+}
 
 async function refresh(){
   try{
@@ -176,22 +252,27 @@ async function refresh(){
         monthly:'Monthly',
         annual:'Annual'
       })[member.plan]||member.plan;
+
       $('memberStatus').textContent=member.status;
       $('memberDates').textContent=member.expires_at
         ?'Valid until '+new Date(member.expires_at).toLocaleDateString():'';
       $('memberName').textContent=member.full_name||user.email;
-      $('qr').textContent=member.qr_token
-        ?'BFPC:'+member.qr_token
-        :'Your membership token will appear here after activation.';
+
+      if(member.qr_token && member.status==='active'){
+        renderQR(member.qr_token);
+      }else{
+        $('qrCode').innerHTML='';
+        $('qrText').textContent='Your QR code will appear when your membership is active.';
+      }
     }else{
       $('memberPlan').textContent='No active membership';
       $('memberStatus').textContent='Not yet a member';
       $('memberDates').textContent='Choose a plan below to join.';
       $('memberName').textContent=user.user_metadata?.full_name||user.email;
-      $('qr').textContent='Your membership token will appear here after activation.';
+      $('qrCode').innerHTML='';
+      $('qrText').textContent='Your membership QR will appear after activation.';
     }
 
-    // Admin check is inside refresh, where the signed-in user is available.
     const {data:adminRecord,error:adminError}=await sb.from('admin_users')
       .select('user_id').eq('user_id',user.id).maybeSingle();
 
@@ -215,12 +296,11 @@ async function loadAdmin(){
     sb.from('members').select('id,full_name,email,plan,status,expires_at')
       .order('created_at',{ascending:false}),
     sb.from('orders').select('id,status'),
-    sb.from('members').select('id',{count:'exact',head:true})
-      .eq('plan','founders')
+    sb.from('members').select('id',{count:'exact',head:true}).eq('plan','founders')
   ]);
 
   if(m.error||o.error||f.error){
-    $('adminMsg').textContent='Owner permissions are not fully configured. Check admin_users and the relevant table permissions.';
+    $('adminMsg').textContent='Owner permissions are not fully configured. Check admin_users and table permissions.';
     console.error(m.error||o.error||f.error);
     return;
   }
@@ -228,6 +308,7 @@ async function loadAdmin(){
   $('memberCount').textContent=m.data.length;
   $('orderCount').textContent=o.data.filter(x=>x.status==='paid').length;
   $('founderCount').textContent=(f.count||0)+' / 50';
+
   $('membersRows').innerHTML=m.data.map(x=>
     '<tr><td>'+esc(x.full_name)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.plan)+'</td><td>'+esc(x.status)+'</td><td>'+
     (x.expires_at?new Date(x.expires_at).toLocaleDateString():'—')+'</td></tr>'
@@ -242,15 +323,10 @@ function esc(s){
 
 document.querySelectorAll('.checkout').forEach(b=>{
   b.onclick=async()=>{
-    if(!currentUser){
-      $('payMsg').textContent='Log in first.';
-      return;
-    }
+    if(!currentUser){$('payMsg').textContent='Log in first.';return;}
     const {data:{session}}=await sb.auth.getSession();
-    if(!session){
-      $('payMsg').textContent='Please log in again.';
-      return;
-    }
+    if(!session){$('payMsg').textContent='Please log in again.';return;}
+
     $('payMsg').textContent='Checking payment setup…';
     try{
       const r=await fetch('/api/create-invoice',{
@@ -267,9 +343,7 @@ document.querySelectorAll('.checkout').forEach(b=>{
       const j=await r.json();
       if(!r.ok)throw Error(j.error||'Checkout unavailable');
       location.href=j.url;
-    }catch(e){
-      $('payMsg').textContent=e.message;
-    }
+    }catch(e){$('payMsg').textContent=e.message;}
   };
 });
 
@@ -289,4 +363,3 @@ refresh();
 </script>
 </body>
 </html>
-
