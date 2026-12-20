@@ -1,0 +1,68 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Brain Freeze | Verify Membership</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f4f2ec;font:16px Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:100%;max-width:440px;background:#151015;border:1px solid #493041;border-radius:12px;padding:30px;text-align:center}
+.brand{font-weight:900;letter-spacing:2px}
+.pink{color:#ff168b}
+.result{font-size:27px;font-weight:900;margin:28px 0 12px}
+.muted{color:#b8adb5;line-height:1.5}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="brand">BRAIN FREEZE <span class="pink">PADEL CLUB</span></div>
+<p class="muted">MEMBERSHIP VERIFICATION</p>
+<div id="result" class="result">CHECKING...</div>
+<p id="detail" class="muted">Please wait while we verify this membership.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient(
+  'https://dmuyrddlebuoygcjivko.supabase.co',
+  'sb_publishable_F2GeVycQegdiopWM7CaEcw_lTdMqn3A'
+);
+
+async function verify(){
+  const token=new URLSearchParams(location.search).get('token');
+  const result=document.getElementById('result');
+  const detail=document.getElementById('detail');
+
+  if(!token){
+    result.textContent='INVALID QR CODE';
+    detail.textContent='No membership token was provided.';
+    return;
+  }
+
+  try{
+    const {data,error}=await sb.rpc('verify_membership',{p_token:token});
+    if(error)throw error;
+
+    if(data && data.valid===true){
+      result.textContent='ACTIVE MEMBER';
+      result.style.color='#39d98a';
+      detail.textContent='10% Padel Plus court discount eligible.';
+    }else{
+      result.textContent='INVALID MEMBERSHIP';
+      result.style.color='#ff168b';
+      detail.textContent='This membership is expired, suspended or not recognised.';
+    }
+  }catch(error){
+    result.textContent='VERIFICATION UNAVAILABLE';
+    result.style.color='#ff168b';
+    detail.textContent='Please try again or contact Brain Freeze.';
+    console.error(error);
+  }
+}
+verify();
+</script>
+</body>
+</html>
