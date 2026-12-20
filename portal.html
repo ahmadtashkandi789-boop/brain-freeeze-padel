@@ -10,29 +10,35 @@
 :root{--bg:#080808;--card:#151015;--pink:#ff168b;--white:#f4f2ec;--muted:#b8adb5;--line:#493041}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
-.wrap{max-width:1000px;margin:auto;padding:24px}
+.wrap{max-width:1100px;margin:auto;padding:24px}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding:18px 0}
 .brand{font-weight:900;letter-spacing:1px}
 .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
 .btn{background:var(--pink);border:0;color:#080808;font-weight:800;padding:12px 16px;border-radius:4px;cursor:pointer}
 .ghost{background:transparent;color:var(--white);border:1px solid #777}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
 .muted{color:var(--muted);line-height:1.55}
 .pink{color:var(--pink)}
 h1{font-size:clamp(32px,6vw,56px);letter-spacing:-2px;margin:28px 0 8px}
 h2{margin-top:0}
-input,select{width:100%;padding:13px;margin:7px 0 14px;background:#090909;border:1px solid #594052;color:white;border-radius:4px}
+input,select{width:100%;padding:11px;margin:5px 0;background:#090909;border:1px solid #594052;color:white;border-radius:4px;min-width:110px}
 label{font-size:12px;color:#e8dce4}
 .hidden{display:none!important}
 .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
 .status{display:inline-block;padding:6px 10px;border:1px solid var(--pink);color:var(--pink);border-radius:30px;font-size:12px}
 .qr{background:white;color:black;padding:18px;display:inline-block;border-radius:8px;margin-top:12px;max-width:100%;word-break:break-all;font-size:12px}
 #qrCode img,#qrCode canvas{display:block;margin:auto;max-width:100%;height:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid #493041}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #493041;vertical-align:middle}
+td input,td select{margin:0;min-width:115px}
+.actions{display:flex;gap:6px;align-items:center}
+.smallbtn{padding:9px 11px;font-size:12px}
+.admin-tools{max-width:420px;margin:12px 0}
 footer{padding:30px 0;color:#8e838b;font-size:11px}
-@media(max-width:600px){.wrap{padding:16px}.top{align-items:flex-start;gap:10px}}
+@media(max-width:600px){.wrap{padding:16px}.top{align-items:flex-start;gap:10px}.top>div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -40,8 +46,8 @@ footer{padding:30px 0;color:#8e838b;font-size:11px}
 <header class="top">
 <a class="brand" href="/" style="color:inherit;text-decoration:none">BRAIN FREEZE<small>PADEL CLUB · MADINAH</small></a>
 <div>
-<button class="btn ghost" id="lang">عربي</button>
-<button class="btn ghost hidden" id="logout">Log out</button>
+<button class="btn ghost" id="lang" type="button">عربي</button>
+<button class="btn ghost hidden" id="logout" type="button">Log out</button>
 </div>
 </header>
 
@@ -50,8 +56,8 @@ footer{padding:30px 0;color:#8e838b;font-size:11px}
 
 <section id="auth" class="card" style="max-width:520px">
 <div class="tabs">
-<button class="btn" id="showLogin">Log in</button>
-<button class="btn ghost" id="showSignup">Create account</button>
+<button class="btn" id="showLogin" type="button">Log in</button>
+<button class="btn ghost" id="showSignup" type="button">Create account</button>
 </div>
 <form id="authForm">
 <label id="nameLabel" class="hidden">Full name</label>
@@ -62,20 +68,21 @@ footer{padding:30px 0;color:#8e838b;font-size:11px}
 <input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
 <button class="btn" id="authSubmit" type="submit">Log in</button>
 </form>
-<button class="btn ghost" id="forgot" style="margin-top:10px">Forgot password?</button>
+<button class="btn ghost" id="forgot" type="button" style="margin-top:10px">Forgot password?</button>
 <p class="muted" id="authMsg" aria-live="polite"></p>
 </section>
 
 <section id="member" class="hidden">
 <div class="grid">
 <article class="card">
-<p class="pink">MEMBERSHIP</p>
+<p class="pink" data-en="MEMBERSHIP" data-ar="العضوية">MEMBERSHIP</p>
 <h2 id="memberPlan">Not active yet</h2>
 <span class="status" id="memberStatus">Awaiting membership</span>
 <p class="muted" id="memberDates"></p>
+<p class="muted" id="memberNumber"></p>
 </article>
 <article class="card">
-<p class="pink">YOUR DIGITAL CARD</p>
+<p class="pink" data-en="YOUR DIGITAL CARD" data-ar="بطاقتك الرقمية">YOUR DIGITAL CARD</p>
 <h2 id="memberName">Member</h2>
 <div class="qr" id="qr">
 <div id="qrCode"></div>
@@ -92,24 +99,24 @@ footer{padding:30px 0;color:#8e838b;font-size:11px}
 <h2>Founders Edition</h2>
 <h1>169 <small>SAR</small></h1>
 <p class="muted">Numbered T-shirt, tote bag, sticker pack, first month included and standard benefits.</p>
-<button class="btn checkout" data-plan="founders">Choose Founders</button>
+<button class="btn checkout" data-plan="founders" type="button">Choose Founders</button>
 </article>
 <article class="card">
 <p class="pink">FLEXIBLE</p>
 <h2>Monthly</h2>
 <h1>39 <small>SAR/mo</small></h1>
 <p class="muted">Standard member benefits and monthly membership.</p>
-<button class="btn checkout" data-plan="monthly">Choose Monthly</button>
+<button class="btn checkout" data-plan="monthly" type="button">Choose Monthly</button>
 </article>
 <article class="card">
 <p class="pink">BEST VALUE</p>
 <h2>Annual</h2>
 <h1>312 <small>SAR/yr</small></h1>
 <p class="muted">12 months for the price of 8.</p>
-<button class="btn checkout" data-plan="annual">Choose Annual</button>
+<button class="btn checkout" data-plan="annual" type="button">Choose Annual</button>
 </article>
 </div>
-<p class="muted" id="payMsg">Online payment is not active until Moyasar is configured by the club.</p>
+<p class="muted" id="payMsg">Online payment is not active yet. Contact the club to arrange membership.</p>
 </section>
 
 <section id="admin" class="hidden card">
@@ -120,14 +127,19 @@ footer{padding:30px 0;color:#8e838b;font-size:11px}
 <div><p class="muted">Paid orders</p><h1 id="orderCount">—</h1></div>
 <div><p class="muted">Founders places</p><h1 id="founderCount">— / 50</h1></div>
 </div>
-<h3>Members</h3>
-<div style="overflow:auto">
+<h3>Manage members</h3>
+<p class="muted">Search for a member, change their status or expiry date, then press Save. Suspended and expired members will not receive a valid membership result from the verification page.</p>
+<div class="admin-tools">
+<label for="memberSearch">Search members</label>
+<input id="memberSearch" type="search" placeholder="Search name, email, plan or status">
+</div>
+<div class="table-wrap">
 <table>
-<thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Expiry</th></tr></thead>
+<thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Expiry date</th><th>Action</th></tr></thead>
 <tbody id="membersRows"></tbody>
 </table>
 </div>
-<p class="muted" id="adminMsg">Read-only owner overview. Payment/refund and suspension actions require separately audited server endpoints.</p>
+<p class="muted" id="adminMsg" aria-live="polite">Loading owner tools…</p>
 </section>
 
 <footer>© 2026 BRAIN FREEZE PADEL CLUB · MADINAH, SAUDI ARABIA</footer>
@@ -140,11 +152,10 @@ const SUPABASE_URL='https://dmuyrddlebuoygcjivko.supabase.co';
 const SUPABASE_KEY='sb_publishable_F2GeVycQegdiopWM7CaEcw_lTdMqn3A';
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let mode='login',lang='en',currentUser=null;
+let mode='login',lang='en',currentUser=null,adminMembers=[];
 const $=id=>document.getElementById(id);
 
 function msg(t){$('authMsg').textContent=t}
-
 function showMode(m){
   mode=m;
   const signup=m==='signup';
@@ -155,27 +166,17 @@ function showMode(m){
   $('showSignup').className='btn '+(signup?'':'ghost');
   msg('');
 }
-
 $('showLogin').onclick=()=>showMode('login');
 $('showSignup').onclick=()=>showMode('signup');
 
 $('authForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  msg('Please wait…');
-  const email=$('email').value.trim();
-  const password=$('password').value;
-
+  e.preventDefault(); msg('Please wait…');
+  const email=$('email').value.trim(),password=$('password').value;
   try{
     if(mode==='signup'){
       const full_name=$('name').value.trim();
       if(full_name.length<2)throw Error('Enter your full name.');
-      const {data,error}=await sb.auth.signUp({
-        email,password,
-        options:{
-          data:{full_name},
-          emailRedirectTo:location.origin+'/portal.html'
-        }
-      });
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:location.origin+'/portal.html'}});
       if(error)throw error;
       msg(data.session?'Account created.':'Check your email to confirm your account, then log in.');
     }else{
@@ -189,36 +190,17 @@ $('authForm').addEventListener('submit',async e=>{
 $('forgot').onclick=async()=>{
   const email=$('email').value.trim();
   if(!email)return msg('Enter your email first.');
-  const {error}=await sb.auth.resetPasswordForEmail(email,{
-    redirectTo:location.origin+'/portal.html'
-  });
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/portal.html'});
   msg(error?error.message:'Password reset email sent. Check your inbox.');
 };
-
-$('logout').onclick=async()=>{
-  await sb.auth.signOut();
-  location.reload();
-};
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload();};
 
 function renderQR(token){
-  const box=$('qrCode');
-  box.innerHTML='';
+  const box=$('qrCode'); box.innerHTML='';
   $('qrText').textContent='Scan to verify your membership.';
-  const url=location.origin+'/verify.html?token='+encodeURIComponent(token);
-
-  if(typeof QRCode==='undefined'){
-    $('qrText').textContent='QR generator unavailable. Refresh the page.';
-    return;
-  }
-
-  new QRCode(box,{
-    text:url,
-    width:190,
-    height:190,
-    colorDark:'#080808',
-    colorLight:'#ffffff',
-    correctLevel:QRCode.CorrectLevel.H
-  });
+  const url=location.origin+'/Verify.html?token='+encodeURIComponent(token);
+  if(typeof QRCode==='undefined'){$('qrText').textContent='QR generator unavailable. Refresh the page.';return;}
+  new QRCode(box,{text:url,width:190,height:190,colorDark:'#080808',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
 }
 
 async function refresh(){
@@ -226,137 +208,132 @@ async function refresh(){
     const {data:{user},error:userError}=await sb.auth.getUser();
     if(userError)throw userError;
     currentUser=user;
-
     if(!user){
-      $('auth').classList.remove('hidden');
-      $('member').classList.add('hidden');
-      $('admin').classList.add('hidden');
-      $('logout').classList.add('hidden');
-      return;
+      $('auth').classList.remove('hidden');$('member').classList.add('hidden');$('admin').classList.add('hidden');$('logout').classList.add('hidden');return;
     }
-
-    $('auth').classList.add('hidden');
-    $('member').classList.remove('hidden');
-    $('logout').classList.remove('hidden');
+    $('auth').classList.add('hidden');$('member').classList.remove('hidden');$('logout').classList.remove('hidden');
     $('title').textContent='WELCOME TO THE CLUB';
     $('intro').textContent=user.user_metadata?.full_name||user.email;
 
-    const {data:member,error:memberError}=await sb.from('members')
-      .select('*').eq('user_id',user.id).maybeSingle();
-
-    if(memberError){
-      $('payMsg').textContent='Membership details are not available yet. '+memberError.message;
-    }else if(member){
-      $('memberPlan').textContent=({
-        founders:'Founders Edition',
-        monthly:'Monthly',
-        annual:'Annual'
-      })[member.plan]||member.plan;
-
-      $('memberStatus').textContent=member.status;
-      $('memberDates').textContent=member.expires_at
-        ?'Valid until '+new Date(member.expires_at).toLocaleDateString():'';
+    const {data:member,error:memberError}=await sb.from('members').select('*').eq('user_id',user.id).maybeSingle();
+    if(memberError){$('payMsg').textContent='Membership details are not available yet. '+memberError.message;}
+    else if(member){
+      $('memberPlan').textContent=({founders:'Founders Edition',monthly:'Monthly',annual:'Annual'})[member.plan]||member.plan||'Membership';
+      $('memberStatus').textContent=member.status||'Unknown';
+      $('memberDates').textContent=member.expires_at?'Valid until '+new Date(member.expires_at).toLocaleDateString():'No expiry date set';
+      $('memberNumber').textContent=member.member_number?'Member number: '+member.member_number:'';
       $('memberName').textContent=member.full_name||user.email;
-
-      if(member.qr_token && member.status==='active'){
-        renderQR(member.qr_token);
-      }else{
-        $('qrCode').innerHTML='';
-        $('qrText').textContent='Your QR code will appear when your membership is active.';
-      }
+      const isValid=member.status==='active'&&(!member.expires_at||new Date(member.expires_at)>new Date());
+      if(member.qr_token&&isValid)renderQR(member.qr_token);
+      else{$('qrCode').innerHTML='';$('qrText').textContent='Your QR code will appear when your membership is active and valid.';}
     }else{
-      $('memberPlan').textContent='No active membership';
-      $('memberStatus').textContent='Not yet a member';
-      $('memberDates').textContent='Choose a plan below to join.';
+      $('memberPlan').textContent='No active membership';$('memberStatus').textContent='Not yet a member';
+      $('memberDates').textContent='Choose a plan below to join.';$('memberNumber').textContent='';
       $('memberName').textContent=user.user_metadata?.full_name||user.email;
-      $('qrCode').innerHTML='';
-      $('qrText').textContent='Your membership QR will appear after activation.';
+      $('qrCode').innerHTML='';$('qrText').textContent='Your membership QR will appear after activation.';
     }
 
-    const {data:adminRecord,error:adminError}=await sb.from('admin_users')
-      .select('user_id').eq('user_id',user.id).maybeSingle();
-
-    if(adminError){
-      console.error('Admin check:',adminError);
-      $('admin').classList.add('hidden');
-    }else if(adminRecord){
-      $('admin').classList.remove('hidden');
-      await loadAdmin();
-    }else{
-      $('admin').classList.add('hidden');
-    }
-  }catch(e){
-    console.error('Refresh error:',e);
-    msg(e.message||'Could not load your account.');
-  }
+    const {data:adminRecord,error:adminError}=await sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+    if(adminError){console.error('Admin check:',adminError);$('admin').classList.add('hidden');}
+    else if(adminRecord){$('admin').classList.remove('hidden');await loadAdmin();}
+    else $('admin').classList.add('hidden');
+  }catch(e){console.error('Refresh error:',e);msg(e.message||'Could not load your account.');}
 }
 
 async function loadAdmin(){
+  $('adminMsg').textContent='Loading members…';
   const [m,o,f]=await Promise.all([
-    sb.from('members').select('id,full_name,email,plan,status,expires_at')
-      .order('created_at',{ascending:false}),
+    sb.from('members').select('id,full_name,email,plan,status,expires_at,created_at').order('created_at',{ascending:false}),
     sb.from('orders').select('id,status'),
     sb.from('members').select('id',{count:'exact',head:true}).eq('plan','founders')
   ]);
-
   if(m.error||o.error||f.error){
-    $('adminMsg').textContent='Owner permissions are not fully configured. Check admin_users and table permissions.';
-    console.error(m.error||o.error||f.error);
-    return;
+    $('adminMsg').textContent='Could not load owner data. Check the Supabase permissions.';
+    console.error(m.error||o.error||f.error);return;
   }
-
-  $('memberCount').textContent=m.data.length;
-  $('orderCount').textContent=o.data.filter(x=>x.status==='paid').length;
+  adminMembers=m.data||[];
+  $('memberCount').textContent=adminMembers.length;
+  $('orderCount').textContent=(o.data||[]).filter(x=>x.status==='paid').length;
   $('founderCount').textContent=(f.count||0)+' / 50';
-
-  $('membersRows').innerHTML=m.data.map(x=>
-    '<tr><td>'+esc(x.full_name)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.plan)+'</td><td>'+esc(x.status)+'</td><td>'+
-    (x.expires_at?new Date(x.expires_at).toLocaleDateString():'—')+'</td></tr>'
-  ).join('');
+  renderAdminRows();
 }
 
-function esc(s){
-  return String(s||'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+function renderAdminRows(){
+  const q=$('memberSearch').value.trim().toLowerCase();
+  const rows=adminMembers.filter(x=>[x.full_name,x.email,x.plan,x.status,x.member_number].some(v=>String(v||'').toLowerCase().includes(q)));
+  if(!rows.length){$('membersRows').innerHTML='<tr><td colspan="6">No matching members.</td></tr>';return;}
+  $('membersRows').innerHTML=rows.map(x=>{
+    const expiry=x.expires_at?new Date(x.expires_at).toISOString().slice(0,10):'';
+    return `<tr data-id="${esc(x.id)}">
+      <td>${esc(x.full_name||'—')}</td><td>${esc(x.email||'—')}</td><td>${esc(x.plan||'—')}</td>
+      <td><select class="row-status" aria-label="Membership status">
+        <option value="active" ${x.status==='active'?'selected':''}>Active</option>
+        <option value="suspended" ${x.status==='suspended'?'selected':''}>Suspended</option>
+        <option value="expired" ${x.status==='expired'?'selected':''}>Expired</option>
+      </select></td>
+      <td><input class="row-expiry" type="date" aria-label="Expiry date" value="${expiry}"></td>
+      <td><div class="actions"><button class="btn smallbtn save-member" type="button">Save</button></div></td>
+    </tr>`;
+  }).join('');
+}
+
+$('memberSearch').addEventListener('input',renderAdminRows);
+$('membersRows').addEventListener('click',async e=>{
+  const button=e.target.closest('.save-member');
+  if(!button)return;
+  const tr=button.closest('tr'),id=tr.dataset.id;
+  const status=tr.querySelector('.row-status').value;
+  const expiryValue=tr.querySelector('.row-expiry').value;
+  const expiry=expiryValue?new Date(expiryValue+'T23:59:59').toISOString():null;
+  button.disabled=true;button.textContent='Saving…';
+  $('adminMsg').textContent='Saving member changes…';
+  try{
+    const {error}=await sb.from('members').update({status,expires_at:expiry}).eq('id',id);
+    if(error)throw error;
+    $('adminMsg').textContent='Member updated successfully.';
+    await loadAdmin();
+    await refreshMemberCard();
+  }catch(err){
+    console.error(err);$('adminMsg').textContent='Could not save changes: '+(err.message||'Unknown error');
+    button.disabled=false;button.textContent='Save';
+  }
+});
+
+async function refreshMemberCard(){
+  if(!currentUser)return;
+  const {data:member,error}=await sb.from('members').select('*').eq('user_id',currentUser.id).maybeSingle();
+  if(error||!member)return;
+  $('memberStatus').textContent=member.status||'Unknown';
+  $('memberDates').textContent=member.expires_at?'Valid until '+new Date(member.expires_at).toLocaleDateString():'No expiry date set';
+  const valid=member.status==='active'&&(!member.expires_at||new Date(member.expires_at)>new Date());
+  if(member.qr_token&&valid)renderQR(member.qr_token);
+  else{$('qrCode').innerHTML='';$('qrText').textContent='Your QR code will appear when your membership is active and valid.';}
 }
 
 document.querySelectorAll('.checkout').forEach(b=>{
-  b.onclick=async()=>{
-    if(!currentUser){$('payMsg').textContent='Log in first.';return;}
-    const {data:{session}}=await sb.auth.getSession();
-    if(!session){$('payMsg').textContent='Please log in again.';return;}
-
-    $('payMsg').textContent='Checking payment setup…';
-    try{
-      const r=await fetch('/api/create-invoice',{
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'Authorization':'Bearer '+session.access_token
-        },
-        body:JSON.stringify({
-          plan:b.dataset.plan,
-          fullName:currentUser.user_metadata?.full_name||currentUser.email
-        })
-      });
-      const j=await r.json();
-      if(!r.ok)throw Error(j.error||'Checkout unavailable');
-      location.href=j.url;
-    }catch(e){$('payMsg').textContent=e.message;}
-  };
+  b.onclick=()=>{$('payMsg').textContent='Online payments are currently switched off. Contact Brain Freeze to arrange your membership. No payment has been taken.';};
 });
 
-$('lang').onclick=()=>{
-  lang=lang==='en'?'ar':'en';
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  $('lang').textContent=lang==='ar'?'EN':'عربي';
-  $('title').textContent=lang==='ar'?'حساب عضويتك':'YOUR CLUB. YOUR ACCOUNT.';
-  $('intro').textContent=lang==='ar'
-    ?'سجّل الدخول لإدارة عضويتك في برين فريز.'
-    :'Sign in to manage your Brain Freeze membership.';
+const translations={
+  en:{title:'WELCOME TO THE CLUB',intro:'Sign in to manage your Brain Freeze membership.',login:'Log in',signup:'Create account',logout:'Log out',name:'Full name',forgot:'Forgot password?',membership:'MEMBERSHIP',digital:'YOUR DIGITAL CARD',choose:'Choose your membership',owner:'OWNER CONTROL ROOM',overview:'Club overview',manage:'Manage members',search:'Search members',save:'Save',active:'Active',suspended:'Suspended',expired:'Expired'},
+  ar:{title:'مرحباً بك في النادي',intro:'سجّل الدخول لإدارة عضويتك في برين فريز.',login:'تسجيل الدخول',signup:'إنشاء حساب',logout:'تسجيل الخروج',name:'الاسم الكامل',forgot:'نسيت كلمة المرور؟',membership:'العضوية',digital:'بطاقتك الرقمية',choose:'اختر عضويتك',owner:'لوحة تحكم المالك',overview:'نظرة عامة على النادي',manage:'إدارة الأعضاء',search:'ابحث عن عضو',save:'حفظ',active:'نشطة',suspended:'موقوفة',expired:'منتهية'}
 };
+function setLanguage(next){
+  lang=next;const t=translations[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('lang').textContent=lang==='ar'?'EN':'عربي';
+  $('title').textContent=t.title;$('intro').textContent=t.intro;
+  $('showLogin').textContent=t.login;$('showSignup').textContent=t.signup;$('logout').textContent=t.logout;
+  $('nameLabel').textContent=t.name;$('forgot').textContent=t.forgot;
+  $('memberSearch').placeholder=t.search;
+  document.querySelectorAll('[data-en][data-ar]').forEach(el=>el.textContent=lang==='ar'?el.dataset.ar:el.dataset.en);
+  $('member').querySelector('h2').textContent=t.choose;
+  $('admin').querySelector('.pink').textContent=t.owner;
+  $('admin').querySelector('h2').textContent=t.overview;
+  $('admin').querySelector('h3').textContent=t.manage;
+  renderAdminRows();
+}
+$('lang').onclick=()=>setLanguage(lang==='en'?'ar':'en');
 
 sb.auth.onAuthStateChange(()=>setTimeout(()=>refresh(),0));
 refresh();
